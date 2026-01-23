@@ -1,6 +1,9 @@
 <!-- The Side Bar -->
 
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
+  <!-- Language Switcher - Top Right Corner -->
+  {% include lang-switcher.html %}
+  
   <header class="profile-wrapper">
     <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
       {%- if site.avatar != empty and site.avatar -%}
@@ -15,9 +18,6 @@
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
   </header>
   <!-- .profile-wrapper -->
-
-  <!-- Language Switcher -->
-  {% include lang-switcher.html %}
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
     <ul class="nav">
