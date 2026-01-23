@@ -1,10 +1,28 @@
 <!-- Language Switcher -->
 <div class="lang-switcher-compact">
-  <a href="{{ '/' | relative_url }}" class="lang-btn-compact {% if page.lang == 'en' or page.lang == nil %}active{% endif %}" title="English">
+  {% comment %} Determine English and Chinese URLs based on current page {% endcomment %}
+  {% assign en_url = '/' %}
+  {% assign zh_url = '/index-zh.html' %}
+  
+  {% if page.layout == 'categories' %}
+    {% assign en_url = '/categories/' %}
+    {% assign zh_url = '/categories-zh/' %}
+  {% elsif page.layout == 'tags' %}
+    {% assign en_url = '/tags/' %}
+    {% assign zh_url = '/tags-zh/' %}
+  {% elsif page.layout == 'archives' %}
+    {% assign en_url = '/archives/' %}
+    {% assign zh_url = '/archives-zh/' %}
+  {% elsif page.layout == 'page' and page.url contains 'about' %}
+    {% assign en_url = '/about/' %}
+    {% assign zh_url = '/about-zh/' %}
+  {% endif %}
+  
+  <a href="{{ en_url | relative_url }}" class="lang-btn-compact {% if page.lang == 'en' or page.lang == nil %}active{% endif %}" title="English">
     EN
   </a>
   <span class="lang-divider">|</span>
-  <a href="{{ '/index-zh.html' | relative_url }}" class="lang-btn-compact {% if page.lang == 'zh-CN' %}active{% endif %}" title="中文">
+  <a href="{{ zh_url | relative_url }}" class="lang-btn-compact {% if page.lang == 'zh-CN' %}active{% endif %}" title="中文">
     中文
   </a>
 </div>

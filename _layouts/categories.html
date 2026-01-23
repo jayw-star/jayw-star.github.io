@@ -10,11 +10,35 @@ layout: page
 
 {% assign group_index = 0 %}
 
+{% comment %} Filter posts by page language {% endcomment %}
+{% assign page_lang = page.lang | default: 'en' %}
+{% assign lang_posts = site.posts | where: 'lang', page_lang %}
+
+{% comment %} Build category structure from language-filtered posts {% endcomment %}
+{% assign lang_category_map = '' | split: '' %}
+{% for post in lang_posts %}
+  {% for category in post.categories %}
+    {% assign found = false %}
+    {% for cat_entry in lang_category_map %}
+      {% if cat_entry[0] == category %}
+        {% assign found = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% unless found %}
+      {% assign cat_posts = lang_posts | where_exp: 'p', 'p.categories contains category' %}
+      {% assign cat_pair = category | append: '|' | append: cat_posts.size | split: '|' %}
+      {% assign lang_category_map = lang_category_map | push: cat_pair %}
+    {% endunless %}
+  {% endfor %}
+{% endfor %}
+
 {% assign sort_categories = site.categories | sort %}
 
 {% for category in sort_categories %}
   {% assign category_name = category | first %}
-  {% assign posts_of_category = category | last %}
+  {% assign posts_of_category = category | last | where: 'lang', page_lang %}
+  {% unless posts_of_category.size == 0 %}
   {% assign first_post = posts_of_category | first %}
 
   {% if category_name == first_post.categories[0] %}
@@ -45,7 +69,7 @@ layout: page
           <a href="{{ _category_url | relative_url }}" class="mx-2">{{ category_name }}</a>
 
           <!-- content count -->
-          {% assign top_posts_size = site.categories[category_name] | size %}
+          {% assign top_posts_size = posts_of_category | size %}
           <span class="text-muted small font-weight-light">
             {% if sub_categories_size > 0 %}
               {{ sub_categories_size }}
@@ -109,7 +133,7 @@ layout: page
                 {% capture _sub_ctg_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
                 <a href="{{ _sub_ctg_url | relative_url }}" class="mx-2">{{ sub_category }}</a>
 
-                {% assign posts_size = site.categories[sub_category] | size %}
+                {% assign posts_size = lang_posts | where_exp: 'p', 'p.categories contains sub_category' | size %}
                 <span class="text-muted small font-weight-light">
                   {{ posts_size }}
 
@@ -135,4 +159,5 @@ layout: page
 
     {% assign group_index = group_index | plus: 1 %}
   {% endif %}
+  {% endunless %}
 {% endfor %}

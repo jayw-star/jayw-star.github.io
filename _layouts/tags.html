@@ -3,19 +3,29 @@ layout: page
 # All the Tags of posts.
 ---
 
+{% comment %} Filter posts by page language {% endcomment %}
+{% assign page_lang = page.lang | default: 'en' %}
+{% assign lang_posts = site.posts | where: 'lang', page_lang %}
+
 <div id="tags" class="d-flex flex-wrap mx-xl-2">
   {% assign tags = '' | split: '' %}
-  {% for t in site.tags %}
-    {% assign tags = tags | push: t[0] %}
+  {% comment %} Get tags from language-filtered posts {% endcomment %}
+  {% for post in lang_posts %}
+    {% for tag in post.tags %}
+      {% unless tags contains tag %}
+        {% assign tags = tags | push: tag %}
+      {% endunless %}
+    {% endfor %}
   {% endfor %}
 
   {% assign sorted_tags = tags | sort_natural %}
 
   {% for t in sorted_tags %}
+    {% assign tag_posts = lang_posts | where_exp: 'p', 'p.tags contains t' %}
     <div>
       <a class="tag" href="{{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}">
         {{ t -}}
-        <span class="text-muted">{{ site.tags[t].size }}</span>
+        <span class="text-muted">{{ tag_posts.size }}</span>
       </a>
     </div>
   {% endfor %}
