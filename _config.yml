@@ -7,6 +7,10 @@
 # otherwise, the layout language will use the default value of 'en'.
 lang: en
 
+# Default language for posts without lang field
+# Available languages: en, zh-CN
+default_lang: en
+
 # Change to your timezone › https://zones.arilyn.cc
 timezone:
 
