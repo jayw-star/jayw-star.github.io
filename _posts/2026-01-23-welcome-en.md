@@ -3,11 +3,12 @@ title: Welcome to My Blog
 date: 2026-01-23 00:00:00 +0000
 categories: [Blogging]
 tags: [welcome]
+lang: en
 ---
 
 # Welcome!
 
-This is the first post on my new blog powered by Jekyll and the Chirpy theme. I'm excited to share my thoughts and experiences here.
+This is my first blog post in English. I'm excited to share my thoughts and experiences here.
 
 ## About This Blog
 
@@ -22,6 +23,5 @@ I'll be writing about various topics including:
 - Technology and programming
 - Personal projects
 - Tutorials and guides
-- And much more!
 
 Stay tuned for more content!
