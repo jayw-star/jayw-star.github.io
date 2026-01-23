@@ -2,15 +2,37 @@
 
 {% assign MAX = 10 %}
 
+{% comment %}
+  Get the current page's language for filtering posts and tags.
+{% endcomment %}
+{% assign current_lang = page.lang | default: site.lang | default: 'en' %}
+
+{% comment %}
+  Build a list of tags with post counts filtered by the current language.
+{% endcomment %}
 {% assign size_list = '' | split: '' %}
 {% assign tag_list = '' | split: '' %}
 
 {% for tag in site.tags %}
-  {% assign size = tag | last | size %}
-  {% assign size_list = size_list | push: size %}
-
-  {% assign tag_str = tag | first | append: '::' | append: size %}
-  {% assign tag_list = tag_list | push: tag_str %}
+  {% assign tag_name = tag | first %}
+  {% assign tag_posts = tag | last %}
+  
+  {% comment %}
+    Count posts with matching language for this tag.
+  {% endcomment %}
+  {% assign lang_filtered_count = 0 %}
+  {% for post in tag_posts %}
+    {% assign post_lang = post.lang | default: site.lang | default: 'en' %}
+    {% if post_lang == current_lang %}
+      {% assign lang_filtered_count = lang_filtered_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+  
+  {% if lang_filtered_count > 0 %}
+    {% assign size_list = size_list | push: lang_filtered_count %}
+    {% assign tag_str = tag_name | append: '::' | append: lang_filtered_count %}
+    {% assign tag_list = tag_list | push: tag_str %}
+  {% endif %}
 {% endfor %}
 
 {% assign size_list = size_list | sort | reverse %}

@@ -2,9 +2,22 @@
 
 {% assign MAX_SIZE = 5 %}
 
+{% comment %}
+  Get the current page's language for filtering posts.
+{% endcomment %}
+{% assign current_lang = page.lang | default: site.lang | default: 'en' %}
+
 {% assign all_list = '' | split: '' %}
 
 {% for post in site.posts %}
+  {% comment %}
+    Filter by language: only consider posts with the same language.
+  {% endcomment %}
+  {% assign post_lang = post.lang | default: site.lang | default: 'en' %}
+  {% if post_lang != current_lang %}
+    {% continue %}
+  {% endif %}
+
   {% assign datetime = post.last_modified_at | default: post.date %}
 
   {% capture elem %}

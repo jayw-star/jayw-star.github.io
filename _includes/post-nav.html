@@ -1,16 +1,64 @@
 <!-- Navigation buttons at the bottom of the post. -->
 
+{% comment %}
+  Filter posts by language to ensure navigation stays within the same language.
+  Determine the current page's language (fallback to site.lang or 'en').
+{% endcomment %}
+{% assign current_lang = page.lang | default: site.lang | default: 'en' %}
+
+{% comment %}
+  Build a list of posts that match the current language.
+  Posts are sorted by date (newest first by default in site.posts).
+{% endcomment %}
+{% assign same_lang_posts = "" | split: "" %}
+{% for post in site.posts %}
+  {% assign post_lang = post.lang | default: site.lang | default: 'en' %}
+  {% if post_lang == current_lang %}
+    {% assign same_lang_posts = same_lang_posts | push: post %}
+  {% endif %}
+{% endfor %}
+
+{% comment %}
+  Find the current post's index and determine previous/next posts.
+  In Jekyll, site.posts is sorted newest first, so:
+  - "previous" (older post) is at index + 1
+  - "next" (newer post) is at index - 1
+{% endcomment %}
+{% assign current_index = -1 %}
+{% for post in same_lang_posts %}
+  {% if post.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign prev_post = nil %}
+{% assign next_post = nil %}
+
+{% if current_index >= 0 %}
+  {% assign prev_index = current_index | plus: 1 %}
+  {% assign next_index = current_index | minus: 1 %}
+
+  {% if prev_index < same_lang_posts.size %}
+    {% assign prev_post = same_lang_posts[prev_index] %}
+  {% endif %}
+
+  {% if next_index >= 0 %}
+    {% assign next_post = same_lang_posts[next_index] %}
+  {% endif %}
+{% endif %}
+
 <nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
   {% assign previous = site.data.locales[include.lang].post.button.previous %}
   {% assign next = site.data.locales[include.lang].post.button.next %}
 
-  {% if page.previous.url %}
+  {% if prev_post %}
     <a
-      href="{{ site.baseurl }}{{ page.previous.url }}"
+      href="{{ site.baseurl }}{{ prev_post.url }}"
       class="btn btn-outline-primary"
       aria-label="{{ previous }}"
     >
-      <p>{{ page.previous.title }}</p>
+      <p>{{ prev_post.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
@@ -18,13 +66,13 @@
     </div>
   {% endif %}
 
-  {% if page.next.url %}
+  {% if next_post %}
     <a
-      href="{{ site.baseurl }}{{page.next.url}}"
+      href="{{ site.baseurl }}{{ next_post.url }}"
       class="btn btn-outline-primary"
       aria-label="{{ next }}"
     >
-      <p>{{ page.next.title }}</p>
+      <p>{{ next_post.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">

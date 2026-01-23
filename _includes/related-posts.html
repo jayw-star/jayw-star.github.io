@@ -11,6 +11,11 @@
 
 {% assign SEPARATOR = ':' %}
 
+{% comment %}
+  Get the current page's language for filtering related posts.
+{% endcomment %}
+{% assign current_lang = page.lang | default: site.lang | default: 'en' %}
+
 {% assign match_posts = '' | split: '' %}
 
 {% for category in page.categories %}
@@ -29,6 +34,14 @@
   {% assign post = match_posts[i] %}
 
   {% if post.url == page.url %}
+    {% continue %}
+  {% endif %}
+
+  {% comment %}
+    Filter by language: only consider posts with the same language.
+  {% endcomment %}
+  {% assign post_lang = post.lang | default: site.lang | default: 'en' %}
+  {% if post_lang != current_lang %}
     {% continue %}
   {% endif %}
 
