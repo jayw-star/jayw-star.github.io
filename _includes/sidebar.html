@@ -18,17 +18,6 @@
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
   </header>
   {% assign sidebar_labels = site.data.locales[include.lang].sidebar | default: site.data.locales.en.sidebar %}
-  <button
-    id="sidebar-collapse-toggle"
-    type="button"
-    class="btn btn-link sidebar-collapse-toggle"
-    title="{{ sidebar_labels.collapse }}"
-    aria-label="{{ sidebar_labels.collapse }}"
-    data-collapse-label="{{ sidebar_labels.collapse }}"
-    data-expand-label="{{ sidebar_labels.expand }}"
-  >
-    <i class="fas fa-chevron-left"></i>
-  </button>
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
@@ -137,6 +126,17 @@
   <!-- .sidebar-bottom -->
 </aside>
 <!-- #sidebar -->
+<button
+  id="sidebar-collapse-toggle"
+  type="button"
+  class="btn btn-link sidebar-collapse-toggle"
+  title="{{ sidebar_labels.collapse }}"
+  aria-label="{{ sidebar_labels.collapse }}"
+  data-collapse-label="{{ sidebar_labels.collapse }}"
+  data-expand-label="{{ sidebar_labels.expand }}"
+>
+  <i class="fas fa-chevron-left"></i>
+</button>
 <script>
   (function () {
     const toggle = document.getElementById('sidebar-collapse-toggle');

@@ -95,32 +95,6 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     }
   }
 
-  #sidebar-collapse-toggle {
-    position: absolute;
-    top: 1.5rem;
-    right: -1.5rem;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 50%;
-    border: 1px solid var(--btn-border-color);
-    background: var(--sidebar-btn-bg);
-    color: var(--sidebar-btn-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--card-shadow);
-    transition: transform 0.35s ease, color 0.3s ease, background 0.3s ease;
-    z-index: 10;
-
-    i {
-      transition: transform 0.35s ease;
-    }
-
-    @include bp.lt(bp.get(lg)) {
-      display: none;
-    }
-  }
-
   .site-title {
     @extend %clickable-transition;
     @extend %sidebar-link-hover;
@@ -285,28 +259,65 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 }
 
 body.sidebar-collapsed {
+  #main-wrapper {
+    margin-left: 0;
+  }
+}
+
+#sidebar-collapse-toggle {
+  position: fixed;
+  top: 1.5rem;
+  left: calc(#{v.$sidebar-width} - 1.4rem);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--btn-border-color);
+  background: var(--sidebar-btn-bg);
+  color: var(--sidebar-btn-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+  transition: left 0.35s ease, color 0.3s ease, background 0.3s ease;
+  z-index: 30;
+
+  i {
+    transition: transform 0.35s ease;
+  }
+
+  @include bp.xxxl {
+    left: calc(#{v.$sidebar-width-large} - 1.6rem);
+  }
+
+  @include bp.lt(bp.get(lg)) {
+    display: none;
+  }
+}
+
+body.sidebar-collapsed #sidebar-collapse-toggle {
+  left: 0.6rem;
+}
+
+body.sidebar-collapsed #sidebar-collapse-toggle i {
+  transform: rotate(180deg);
+  transition: transform 0.35s ease;
+}
+
+body.sidebar-collapsed #sidebar-collapse-toggle {
+  z-index: 40;
+}
+
+body.sidebar-collapsed {
   #sidebar {
     transform: translateX(-#{v.$sidebar-width});
     border-right-color: transparent;
     pointer-events: none;
   }
 
-  #sidebar-collapse-toggle {
-    transform: translateX(#{v.$sidebar-width});
-    pointer-events: auto;
-  }
-
-  #sidebar-collapse-toggle i {
-    transform: rotate(180deg);
-  }
-
   @include bp.xxxl {
     #sidebar {
       transform: translateX(-#{v.$sidebar-width-large});
     }
-
-    #sidebar-collapse-toggle {
-      transform: translateX(#{v.$sidebar-width-large});
-    }
   }
 }
+
