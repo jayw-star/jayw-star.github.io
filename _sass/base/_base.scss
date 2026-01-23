@@ -430,6 +430,8 @@ mjx-container {
     margin-left: v.$sidebar-width-large;
   }
 
+  transition: margin-left 0.35s ease;
+
   > .container {
     min-height: 100vh;
 
@@ -461,6 +463,12 @@ mjx-container {
 
       @include mx.pl-pr(1.75rem, true);
     }
+  }
+}
+
+body.sidebar-collapsed {
+  #main-wrapper {
+    margin-left: 0 !important;
   }
 }
 

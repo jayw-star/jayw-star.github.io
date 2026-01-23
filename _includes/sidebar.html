@@ -17,6 +17,18 @@
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
   </header>
+  {% assign sidebar_labels = site.data.locales[include.lang].sidebar | default: site.data.locales.en.sidebar %}
+  <button
+    id="sidebar-collapse-toggle"
+    type="button"
+    class="btn btn-link sidebar-collapse-toggle"
+    title="{{ sidebar_labels.collapse }}"
+    aria-label="{{ sidebar_labels.collapse }}"
+    data-collapse-label="{{ sidebar_labels.collapse }}"
+    data-expand-label="{{ sidebar_labels.expand }}"
+  >
+    <i class="fas fa-chevron-left"></i>
+  </button>
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
@@ -125,3 +137,44 @@
   <!-- .sidebar-bottom -->
 </aside>
 <!-- #sidebar -->
+<script>
+  (function () {
+    const toggle = document.getElementById('sidebar-collapse-toggle');
+    if (!toggle || typeof document === 'undefined') {
+      return;
+    }
+
+    const body = document.body;
+    const collapsedClass = 'sidebar-collapsed';
+    const storageKey = 'sidebar-collapsed';
+
+    const collapseLabel = toggle.dataset.collapseLabel;
+    const expandLabel = toggle.dataset.expandLabel;
+
+    const applyLabel = (isCollapsed) => {
+      const label = isCollapsed ? expandLabel : collapseLabel;
+      if (label) {
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+    };
+
+    const persist = typeof localStorage !== 'undefined';
+
+    const updateState = (isCollapsed, shouldPersist = true) => {
+      body.classList.toggle(collapsedClass, isCollapsed);
+      applyLabel(isCollapsed);
+      if (persist && shouldPersist) {
+        localStorage.setItem(storageKey, isCollapsed ? '1' : '0');
+      }
+    };
+
+    const storedState = persist ? localStorage.getItem(storageKey) : null;
+    const initialState = storedState === '1';
+    updateState(initialState, false);
+
+    toggle.addEventListener('click', () => {
+      updateState(!body.classList.contains(collapsedClass));
+    });
+  })();
+</script>

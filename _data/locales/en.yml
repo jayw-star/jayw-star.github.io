@@ -17,6 +17,10 @@ tabs:
   portfolio: Portfolio
   about: About
 
+sidebar:
+  collapse: Collapse sidebar
+  expand: Expand sidebar
+
 # the text displayed in the search bar & search results
 search:
   hint: search
