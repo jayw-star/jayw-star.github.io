@@ -2,9 +2,9 @@
 
 source "https://rubygems.org"
 
-gem "jekyll", "~> 3.9"
+gem "jekyll", "~> 4.3"
 gem "jekyll-paginate", "~> 1.1"
-gem "jekyll-seo-tag", "~> 2.7"
+gem "jekyll-seo-tag", "~> 2.8"
 gem "jekyll-archives", "~> 2.2"
 gem "jekyll-sitemap", "~> 1.4"
 gem "jekyll-include-cache", "~> 0.2"
