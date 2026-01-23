@@ -8,7 +8,11 @@ gem "jekyll-seo-tag", "~> 2.7"
 gem "jekyll-archives", "~> 2.2"
 gem "jekyll-sitemap", "~> 1.4"
 gem "jekyll-include-cache", "~> 0.2"
+gem "kramdown-parser-gfm"
 gem "webrick", "~> 1.7"
+gem "base64"
+gem "csv"
+gem "bigdecimal"
 
 platforms :mingw, :x64_mingw, :mswin, :jruby do
   gem "tzinfo", ">= 1", "< 3"

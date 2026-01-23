@@ -152,6 +152,14 @@ paginate: 10
 # The base URL of your site
 baseurl: ""
 
+# Plugins
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-archives
+  - jekyll-sitemap
+  - jekyll-include-cache
+
 # ------------ The following options are not recommended to be modified ------------------
 
 kramdown:
