@@ -16,6 +16,9 @@
   </header>
   <!-- .profile-wrapper -->
 
+  <!-- Language Switcher -->
+  {% include lang-switcher.html %}
+
   <nav class="flex-column flex-grow-1 w-100 ps-0">
     <ul class="nav">
       <!-- home -->
@@ -39,9 +42,6 @@
       {% endfor %}
     </ul>
   </nav>
-
-  <!-- Language Switcher -->
-  {% include lang-switcher.html %}
 
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
     {% unless site.theme_mode %}
