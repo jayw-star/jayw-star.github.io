@@ -37,12 +37,23 @@
       {% for tab in site.tabs %}
         {% assign tab_lang = tab.lang | default: 'en' %}
         {% if tab_lang == current_lang %}
+          {% assign tab_segments = tab.url | split: '/' %}
+          {% assign tab_slug = '' %}
+          {% for segment in tab_segments %}
+            {% if segment != '' %}
+              {% assign tab_slug = segment %}
+            {% endif %}
+          {% endfor %}
+          {% assign tab_slug = tab_slug | remove: '.html' %}
+          {% assign normalized_tab = tab_slug | replace: '-zh', '' %}
+
+          {% assign tab_label = site.data.locales[include.lang].tabs[normalized_tab] | default: tab.title %}
+
           <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
             <a href="{{ tab.url | relative_url }}" class="nav-link">
               <i class="fa-fw {{ tab.icon }}"></i>
-              {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
 
-              <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+              <span>{{ tab_label | upcase }}</span>
             </a>
           </li>
           <!-- .nav-item -->

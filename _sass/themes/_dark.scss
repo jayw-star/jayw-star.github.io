@@ -2,18 +2,18 @@
   color-scheme: dark;
 
   /* Framework color */
-  --main-bg: rgb(27 27 30);
-  --mask-bg: rgb(68 69 70);
-  --main-border-color: rgb(44 45 45);
+  --main-bg: rgb(22 22 24);
+  --mask-bg: rgb(48 50 54);
+  --main-border-color: rgb(61 62 66);
 
   /* Common color */
-  --text-color: rgb(175 176 177);
-  --text-muted-color: #868686;
-  --text-muted-highlight-color: #aeaeae;
-  --heading-color: #cccccc;
-  --label-color: #a7a7a7;
-  --blockquote-border-color: rgb(66 66 66);
-  --blockquote-text-color: #868686;
+  --text-color: rgb(208 210 212);
+  --text-muted-color: #9ea0a4;
+  --text-muted-highlight-color: #c2c3c6;
+  --heading-color: #f0f2f5;
+  --label-color: #b6b9bd;
+  --blockquote-border-color: rgb(86 88 91);
+  --blockquote-text-color: #a7aaaf;
   --link-color: rgb(138 180 248);
   --link-underline-color: rgb(82 108 150);
   --button-bg: #1e1e1e;
@@ -34,24 +34,24 @@
   /* Sidebar */
   --site-title-color: #717070;
   --site-subtitle-color: #868686;
-  --sidebar-bg: #1e1e1e;
-  --sidebar-border-color: #292929;
-  --sidebar-muted-color: #868686;
+  --sidebar-bg: #1f2023;
+  --sidebar-border-color: #2e3034;
+  --sidebar-muted-color: #9ea1a5;
   --sidebar-active-color: rgb(255 255 255 / 95%);
-  --sidebar-hover-bg: #262626;
-  --sidebar-btn-bg: #232328;
-  --sidebar-btn-color: #787878;
-  --avatar-border-color: rgb(206 206 206 / 90%);
+  --sidebar-hover-bg: #2b2d32;
+  --sidebar-btn-bg: #2a2c30;
+  --sidebar-btn-color: #a5a7ac;
+  --avatar-border-color: rgb(220 220 220 / 80%);
 
   /* Topbar */
-  --topbar-bg: rgb(27 27 30 / 64%);
+  --topbar-bg: rgb(23 24 28 / 70%);
   --topbar-text-color: var(--text-color);
   --search-border-color: rgb(55 55 55);
   --search-icon-color: rgb(100 102 105);
   --input-focus-border-color: rgb(112 114 115);
 
   /* Home page */
-  --post-list-text-color: rgb(175 176 177);
+  --post-list-text-color: rgb(210 212 214);
   --btn-patinator-text-color: var(--text-color);
   --btn-paginator-hover-color: #2e2e2e;
 
@@ -65,8 +65,8 @@
   --footnote-target-bg: rgb(63 81 181);
   --btn-share-color: #6c757d;
   --btn-share-hover-color: #bfc1ca;
-  --card-bg: #1e1e1e;
-  --card-hover-bg: #464d51;
+  --card-bg: #1f2124;
+  --card-hover-bg: #363b41;
   --card-shadow: rgb(21 21 21 / 72%) 0 6px 18px 0,
     rgb(137 135 135 / 24%) 0 0 0 1px;
   --kbd-wrap-color: #6a6a6a;
