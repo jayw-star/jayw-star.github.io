@@ -1,12 +1,29 @@
 # Multilingual Setup Guide
 
-This blog supports both **English** and **Chinese (Simplified)**.
+This blog supports both **English** and **Chinese (Simplified)** with a **Language Switcher**!
 
 ## How It Works
 
-Chirpy theme has built-in multilingual support through:
-1. Locale files in `_data/locales/` (already included: `en.yml` and `zh-CN.yml`)
-2. Per-post language specification using front matter
+The blog now has a **language switcher** in the sidebar with two buttons:
+- 🇬🇧 **EN** - Shows only English posts
+- 🇨🇳 **中文** - Shows only Chinese posts
+
+### Technical Implementation
+
+1. **Separate Index Pages:**
+   - `index.html` - Default page (English)
+   - `index-en.html` - English posts only
+   - `index-zh.html` - Chinese posts only
+
+2. **Language Filtering:**
+   - Each index page has a `lang` field in its front matter
+   - The home layout filters posts to match the page's language
+   - Only posts with matching `lang` field are displayed
+
+3. **UI Localization:**
+   - Chirpy theme uses locale files in `_data/locales/`
+   - Includes `en.yml` and `zh-CN.yml` for UI elements
+   - Per-post language specification using front matter
 
 ## Creating Posts in Different Languages
 
