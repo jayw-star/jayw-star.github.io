@@ -135,5 +135,9 @@
     {% endfor %}
   {% endif %}
 
+  <!-- Mermaid diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true, securityLevel: 'antiscript' });</script>
+
   {% include metadata-hook.html %}
 </head>
